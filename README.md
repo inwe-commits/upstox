@@ -1,6 +1,6 @@
 ﻿# Upstox private market data workspace
 
-This private repository contains a credential template and a downloader for your own Upstox account's daily OHLC data. It does not contain real credentials or market data yet.
+This public repository contains the website source, a credential template, and a downloader for your own Upstox account's daily OHLC data. It contains no real credentials or market prices. Generated market data and credentials must remain on your own computer.
 
 ## Credentials
 
@@ -36,11 +36,11 @@ The constituent list can change at index reviews. Run the script to refresh it f
 
 `instrument_key,trading_symbol,name,date,open,high,low,close,volume,open_interest`
 
-The committed OHLC CSV currently contains the header only. Real data and the current constituent list appear after you run the script with your own token and internet access.
+The committed OHLC CSV currently contains the header only. Real data and the current constituent list appear after you run the script with your own token and internet access. Do not commit or publish the generated files: keep your token and data private.
 
 ## Data-use note
 
-Upstox's API usage policy restricts API market data to your own private use and disallows redistribution. Keep this repository private and do not publish the generated OHLC CSV or expose it to other users. Review Upstox's current terms, rate limits, and instrument coverage before using the data.
+Upstox's API usage policy restricts API market data to your own private use and disallows redistribution. The website reads CSV files locally in your browser; do not upload your generated OHLC file, credentials, or token to this public repository or expose them to other users. Review Upstox's current terms, rate limits, and instrument coverage before using the data.
 
 ## Official documentation
 
