@@ -28,7 +28,7 @@ You may instead set `UPSTOX_ACCESS_TOKEN`. To try a small sample first:
 python fetch_ohlc.py --limit 5
 ```
 
-The script downloads NSE's current official Nifty 500 constituent CSV and Upstox's complete instrument master, matches only those index constituents, and requests daily candles covering about 400 calendar days. It refreshes `nifty500_constituents.csv` with the current list (symbol, company, industry and Upstox key), then writes up to the latest 250 available sessions for each matched stock to `ohlc_250d.csv`. No other NSE stocks are queried. It reports failures in `fetch_errors.csv`. Running the full scan can take several minutes because it respects Upstox request limits.
+The script downloads NSE's current official Nifty 500 constituent CSV and Upstox's complete instrument master, matches only those index constituents, and requests daily candles covering enough calendar time to collect 210 trading sessions. It refreshes `nifty500_constituents.csv` with the current list (symbol, company, industry and Upstox key), then writes up to the latest 210 available sessions for each matched stock to `ohlc_210d.csv`. No other NSE stocks are queried. It reports failures in `fetch_errors.csv`. Running the full scan can take several minutes because it respects Upstox request limits.
 
 The constituent list can change at index reviews. Run the script to refresh it from NSE; the committed starter file is a header only until that first run. If a stock is missing from Upstox's instrument master, it appears in the list with an empty instrument key and is not queried.
 

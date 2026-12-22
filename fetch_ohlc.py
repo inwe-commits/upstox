@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""Fetch up to 250 daily NSE equity candles per instrument from Upstox API v3."""
+"""Fetch up to 210 daily NSE Nifty 500 candles per instrument from Upstox API v3."""
 from __future__ import annotations
 
 import argparse
@@ -63,6 +63,7 @@ def fetch_candles(instrument_key: str, to_date: dt.date, from_date: dt.date, tok
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=0, help="only process this many Nifty 500 symbols (0 means all current constituents)")
+    parser.add_argument("--sessions", type=int, default=210, help="daily trading sessions to keep per stock (default 210)")
     parser.add_argument("--delay", type=float, default=1.0, help="seconds between historical requests; default 1.0 to stay conservative on rate limits")
     args = parser.parse_args()
     token = os.getenv("UPSTOX_ANALYTICS_TOKEN") or os.getenv("UPSTOX_ACCESS_TOKEN")
@@ -96,10 +97,13 @@ def main() -> int:
         return 1
     if args.limit > 0:
         instruments = instruments[:args.limit]
+    if args.sessions < 1:
+        print("--sessions must be at least 1", file=sys.stderr)
+        return 2
     today = dt.date.today()
-    start = today - dt.timedelta(days=400)
+    start = today - dt.timedelta(days=max(365, args.sessions * 2))
     DATA.mkdir(exist_ok=True)
-    output = DATA / "ohlc_250d.csv"
+    output = DATA / "ohlc_210d.csv"
     errors_path = DATA / "fetch_errors.csv"
     successful = 0
     failed = 0
@@ -114,7 +118,7 @@ def main() -> int:
             symbol = inst.get("trading_symbol", "")
             try:
                 candles = fetch_candles(key, today, start, token)
-                candles = sorted(candles, key=lambda c: c[0])[-250:]
+                candles = sorted(candles, key=lambda c: c[0])[-args.sessions:]
                 for candle in candles:
                     if len(candle) < 6:
                         continue
