@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+DATA = ROOT
 MASTER_URL = "https://assets.upstox.com/market-quote/instruments/exchange/complete.json.gz"
 NIFTY500_URL = "https://archives.nseindia.com/content/indices/ind_nifty500list.csv"
 API_ROOT = "https://api.upstox.com/v3/historical-candle"

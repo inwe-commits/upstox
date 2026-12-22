@@ -3,4 +3,4 @@
 !.env.example
 __pycache__/
 *.py[cod]
-data/fetch_errors.csv
+fetch_errors.csv
